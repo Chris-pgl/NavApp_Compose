@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -12,7 +13,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.navappcompose.ui.theme.NavAppComposeTheme
 
 class MainActivity : ComponentActivity() {
@@ -46,9 +52,21 @@ class MainActivity : ComponentActivity() {
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
         text = "Wlecome to Compose, $name!",
-        modifier = modifier,
+        fontSize = 24.sp,
+        modifier = modifier
+            .padding(14.dp)
+            .background(Color.Blue),
+        fontStyle = FontStyle.Italic,
+        fontFamily = FontFamily.Cursive,
         color = Color.Red,
-        style = MaterialTheme.typography.bodySmall
+        style = MaterialTheme.typography.bodySmall,
+        //Possiamo anche combinare più textDecoration
+        textDecoration = TextDecoration.combine(
+            listOf(
+                TextDecoration.Underline,
+                TextDecoration.LineThrough
+            )
+        )
     )
 }
 
