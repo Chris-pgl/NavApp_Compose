@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -50,24 +51,33 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Wlecome to Compose, $name!",
-        fontSize = 24.sp,
-        modifier = modifier
-            .padding(14.dp)
-            .background(Color.Blue),
-        fontStyle = FontStyle.Italic,
-        fontFamily = FontFamily.Cursive,
-        color = Color.Red,
-        style = MaterialTheme.typography.bodySmall,
-        //Possiamo anche combinare più textDecoration
-        textDecoration = TextDecoration.combine(
-            listOf(
-                TextDecoration.Underline,
-                TextDecoration.LineThrough
+
+    Column(modifier = modifier.padding(16.dp)) {
+        Text(
+            text = "Wlecome to Compose, $name!",
+            fontSize = 24.sp,
+            modifier = modifier
+                .padding(14.dp)
+                .background(Color.Blue),
+            fontStyle = FontStyle.Italic,
+            fontFamily = FontFamily.Cursive,
+            color = Color.Red,
+            style = MaterialTheme.typography.bodySmall,
+            //Possiamo anche combinare più textDecoration
+            textDecoration = TextDecoration.combine(
+                listOf(
+                    TextDecoration.Underline,
+                    TextDecoration.LineThrough
+                )
             )
         )
-    )
+
+        Text(text = "Download it from PlayStore",
+            modifier = modifier
+                .padding(15.dp,1.dp))
+    }
+
+
 }
 
 /**
