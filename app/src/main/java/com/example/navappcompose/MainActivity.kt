@@ -44,8 +44,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.padding(innerPadding)
                     )
                 } */
-
-                Greeting(name = "Android")
+                //Greeting(name = "Android")
             }
         }
     }
@@ -53,33 +52,32 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Box(modifier = modifier
+    Column(modifier = modifier
         .padding(all = 16.dp)
-        .border(3.dp, Color.Red)){
-        Column(modifier = modifier
-            .padding(all = 13.dp)
-            .border(1.dp, Color.Blue)) {
-            Text(modifier = modifier.padding(start = 27.dp),
-                text = "Wlecome to Compose, $name!",
-                fontSize = 24.sp,
-                fontStyle = FontStyle.Italic,
-                fontFamily = FontFamily.Cursive,
-                color = Color.Red,
-                style = MaterialTheme.typography.bodySmall,
-                //Possiamo anche combinare più textDecoration
-                textDecoration = TextDecoration.combine(
-                    listOf(
-                        TextDecoration.Underline,
-                        TextDecoration.LineThrough
-                    )
+        .border(6.dp, Color.Red)
+        .padding(16.dp)
+        .border(2.dp, Color.Blue)
+        .padding(4.dp)) {
+        Text(modifier = modifier.padding(start = 27.dp),
+            text = "Hello Compose, $name!",
+            fontSize = 24.sp,
+            fontStyle = FontStyle.Italic,
+            fontFamily = FontFamily.Serif,
+            color = Color.Red,
+            style = MaterialTheme.typography.bodySmall,
+            //Possiamo anche combinare più textDecoration
+            textDecoration = TextDecoration.combine(
+                listOf(
+                    TextDecoration.Underline,
+                    TextDecoration.LineThrough
                 )
             )
+        )
 
-            Text(text = "Download it from PlayStore",
-                modifier = modifier
-                    .padding(start = 2.dp),
-                textDecoration = TextDecoration.Underline)
-        }
+        Text(text = "Download it from PlayStore",
+            modifier = modifier
+                .padding(start = 2.dp),
+            textDecoration = TextDecoration.Underline)
     }
 
 
