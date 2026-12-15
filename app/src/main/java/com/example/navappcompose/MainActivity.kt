@@ -1,6 +1,7 @@
 package com.example.navappcompose
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -36,8 +37,13 @@ class MainActivity : ComponentActivity() {
          * le funzioni create come Greeting o FilledButton
          */
         setContent {
-            //Greeting("Android")
-            //FilledButton()
+            Column() {
+                //Greeting("Android")
+                FilledTonal { Log.v("TAGY", "Button TOnal Filled Clicked") }
+                FilledButton(
+                    { Log.v("TAGY", "Button Clicked") },
+                )
+            }
 
             /** NavAppComposeTheme {
 

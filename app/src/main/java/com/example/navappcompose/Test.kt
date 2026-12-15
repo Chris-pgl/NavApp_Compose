@@ -11,6 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -49,12 +50,17 @@ fun displayImage(){
 }
 
 @Composable
-fun FilledButton(){
-    Button(onClick = {
-        Log.v("TAGY", "Button Clicked")
-    }
+fun FilledButton(onClick: () -> Unit){
+    Button(onClick = {onClick()}
     ){
         Text(text = "Click Me")
+    }
+}
+
+@Composable
+fun FilledTonal(onClick: () -> Unit){
+    FilledTonalButton(onClick= { onClick()}){
+        Text(text = "Filled Toanl Button")
     }
 }
 
@@ -62,5 +68,5 @@ fun FilledButton(){
 @Preview(showBackground = true)
 @Composable
 fun JetPreview(){
-     FilledButton()
+     FilledButton({  Log.v("TAGY", "Button Clicked")})
 }
