@@ -5,6 +5,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -51,31 +53,35 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-
-    Column(modifier = modifier.padding(16.dp)) {
-        Text(
-            text = "Wlecome to Compose, $name!",
-            fontSize = 24.sp,
-            modifier = modifier
-                .padding(14.dp)
-                .background(Color.Blue),
-            fontStyle = FontStyle.Italic,
-            fontFamily = FontFamily.Cursive,
-            color = Color.Red,
-            style = MaterialTheme.typography.bodySmall,
-            //Possiamo anche combinare più textDecoration
-            textDecoration = TextDecoration.combine(
-                listOf(
-                    TextDecoration.Underline,
-                    TextDecoration.LineThrough
+    Box(modifier = modifier
+        .padding(all = 16.dp)
+        .border(3.dp, Color.Red)){
+        Column(modifier = modifier
+            .padding(all = 13.dp)
+            .border(1.dp, Color.Blue)) {
+            Text(modifier = modifier.padding(start = 27.dp),
+                text = "Wlecome to Compose, $name!",
+                fontSize = 24.sp,
+                fontStyle = FontStyle.Italic,
+                fontFamily = FontFamily.Cursive,
+                color = Color.Red,
+                style = MaterialTheme.typography.bodySmall,
+                //Possiamo anche combinare più textDecoration
+                textDecoration = TextDecoration.combine(
+                    listOf(
+                        TextDecoration.Underline,
+                        TextDecoration.LineThrough
+                    )
                 )
             )
-        )
 
-        Text(text = "Download it from PlayStore",
-            modifier = modifier
-                .padding(15.dp,1.dp))
+            Text(text = "Download it from PlayStore",
+                modifier = modifier
+                    .padding(start = 2.dp),
+                textDecoration = TextDecoration.Underline)
+        }
     }
+
 
 
 }
