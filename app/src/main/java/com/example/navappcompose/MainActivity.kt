@@ -29,10 +29,18 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-
+        /**
+         * SetContent è una funzione che permette di
+         * inizializzare l'interfaccia utente
+         * passandogli
+         * le funzioni create come Greeting o FilledButton
+         */
         setContent {
-            NavAppComposeTheme {
-                /**
+            //Greeting("Android")
+            //FilledButton()
+
+            /** NavAppComposeTheme {
+
                  * Scaffold come Surface
                  * è una funziona compose che permette
                  * di strutturare un area rettangolare di schermo
@@ -43,9 +51,9 @@ class MainActivity : ComponentActivity() {
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
                     )
-                } */
+                }
                 //Greeting(name = "Android")
-            }
+            }*/
         }
     }
 }
